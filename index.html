@@ -5,149 +5,177 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>旅行行程</title>
 <style>
-:root{
-  --bg:#f6f1e7;--card:#fffdf8;--ink:#2a2420;--muted:#7b7067;--line:#dccfbc;
-  --accent:#b8322a;--accent-ink:#fff;--accent-soft:#f6e0da;
-  --gold-soft:#f8eecf;--gold-ink:#7a5a0a;
-  --shadow:0 1px 2px rgba(60,40,20,.08),0 6px 20px rgba(60,40,20,.06);
-  color-scheme:light;
-}
-@media(prefers-color-scheme:dark){
-  :root{
-    --bg:#1a1613;--card:#252019;--ink:#f0e9df;--muted:#a89d92;--line:#3b342c;
-    --accent:#e5604f;--accent-ink:#1a1613;--accent-soft:#3a2420;
-    --gold-soft:#34301a;--gold-ink:#e8c872;
-    --shadow:0 1px 2px rgba(0,0,0,.4);
-    color-scheme:dark;
-  }
-}
+:root{--ink:#1f3350;--paper:#fffdf8;--muted:#6d7d95;--blue:#bddcf7;--green:#cdeac6;--yellow:#fce6a6;--pink:#f8c8c8;--lilac:#dcd3f5;--orange:#fbd3a6;color-scheme:light}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);
-  font:16px/1.65 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+body{margin:0;color:var(--ink);background-color:#fbf8f0;
+  background-image:linear-gradient(#e0eaf2 1px,transparent 1px),linear-gradient(90deg,#e0eaf2 1px,transparent 1px);background-size:26px 26px;
+  font:500 16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px calc(96px + env(safe-area-inset-bottom,0px))}
+button{cursor:pointer}
+.hl{font-weight:900}
 
-/* top bar */
-.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);
-  padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px}
-.topbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.brand{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-.tools{display:flex;gap:6px;align-items:center;position:relative;flex:none}
-.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;cursor:pointer;
-  font-size:14px;line-height:1.4;list-style:none;white-space:nowrap}
-.btn::-webkit-details-marker{display:none}
-.btn.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn.danger{color:var(--accent);border-color:var(--accent)}
+/* header */
+.top{background:var(--paper);border-bottom:3px solid var(--ink);padding:calc(14px + env(safe-area-inset-top,0px)) 16px 12px}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{flex:none;width:54px;height:54px;border:3px solid var(--ink);border-radius:16px;background:var(--blue);box-shadow:3px 3px 0 var(--ink);display:grid;place-items:center;font-size:28px}
+.ttlbox{min-width:0}
+.ttlbox h1{margin:0;font-size:19px;line-height:1.25;font-weight:900}
+.ttlbox p{margin:2px 0 0;color:var(--muted);font-size:14px;font-weight:700}
+.off{margin-left:6px;font-size:12px}
+.acts{display:flex;gap:8px;flex:none;position:relative}
+.pbtn{list-style:none;border:3px solid var(--ink);background:var(--paper);border-radius:16px;padding:7px 12px;font-weight:800;font-size:14.5px;
+  box-shadow:0 4px 0 var(--ink);white-space:nowrap;line-height:1.3}
+.pbtn::-webkit-details-marker{display:none}
+.pbtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.pbtn.yellow{background:var(--yellow)}
+.pbtn.on{background:var(--blue)}
+.pbtn.danger{background:var(--pink)}
 .menu{position:relative}
-.pop{position:absolute;right:0;top:calc(100% + 8px);width:250px;background:var(--card);border:1px solid var(--line);
-  border-radius:14px;box-shadow:var(--shadow);padding:8px;display:flex;flex-direction:column;gap:2px}
-.pop button{text-align:left;background:none;border:0;padding:10px 12px;border-radius:8px;cursor:pointer}
-.pop button:hover{background:var(--accent-soft)}
+.pop{position:absolute;right:0;top:calc(100% + 12px);width:270px;z-index:40;background:var(--paper);border:3px solid var(--ink);border-radius:18px;
+  box-shadow:4px 5px 0 var(--ink);padding:8px;display:flex;flex-direction:column;gap:2px}
+.pop button{text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;font-weight:700}
+.pop button:hover{background:var(--blue)}
 .pop p{margin:6px 12px 4px;font-size:12.5px;color:var(--muted);line-height:1.5}
-.editbar{background:var(--accent-soft);color:var(--accent);font-size:13px;padding:8px 16px;text-align:center}
 
-/* landing */
-.hero{padding:34px 0 8px}
-.kicker{letter-spacing:.25em;font-size:12px;color:var(--accent);font-weight:700}
-.hero h1{margin:6px 0 4px;font:700 clamp(28px,7vw,40px)/1.2 "Noto Serif TC","Songti TC","PMingLiU",serif}
-.range{color:var(--muted);margin:0 0 4px}
-.month{margin:26px 0 10px;font-weight:700;color:var(--muted);letter-spacing:.08em;font-size:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.card{display:flex;flex-direction:column;gap:2px;background:var(--card);border:1px solid var(--line);
-  border-radius:16px;padding:14px;box-shadow:var(--shadow);min-height:132px;position:relative}
-.card:active{transform:scale(.98)}
-.card.today{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
-.cd{display:flex;align-items:baseline;gap:8px}
-.num{font:700 34px/1 "Noto Serif TC","Songti TC",serif;color:var(--accent)}
-.wk{font-size:13px;color:var(--muted)}
-.ct{font-size:12px;color:var(--muted);margin-top:4px}
-.cti{font-size:14.5px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.badge{position:absolute;top:10px;right:10px;background:var(--accent);color:var(--accent-ink);font-size:11px;padding:1px 8px;border-radius:999px}
+.tabsbar{background:var(--paper);border-bottom:3px dashed var(--ink)}
+.tabs{max-width:760px;margin:0 auto;display:flex;gap:8px;padding:10px 12px;overflow-x:auto}
+.tab{flex:none;border:3px solid transparent;background:none;border-radius:18px;padding:7px 14px;font-weight:800;font-size:15px}
+.tab.on{background:var(--blue);border-color:var(--ink);box-shadow:0 4px 0 var(--ink)}
 
-/* day */
-.dayhead{padding:24px 0 14px}
-.bigdate{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.bigdate .n{font:700 44px/1 "Noto Serif TC","Songti TC",serif;color:var(--accent)}
-.chip{font-size:12.5px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:1px 10px;color:var(--muted)}
-.chip.tag{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
-.dayhead h2{margin:10px 0 6px;font:700 clamp(20px,5vw,26px)/1.35 "Noto Serif TC","Songti TC",serif}
-.lodging{margin:0;color:var(--muted);font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.editbar{position:sticky;top:0;z-index:30;background:var(--yellow);border-bottom:3px solid var(--ink);padding:10px 16px}
+.editbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:800;font-size:14px}
+.editbar-in div{display:flex;gap:8px}
 
-ol.tl{list-style:none;margin:8px 0 0;padding:0}
-li.it{display:grid;grid-template-columns:78px 1fr}
-.tm{text-align:right;padding-right:14px;font-variant-numeric:tabular-nums;font-weight:700;font-size:14px;line-height:1.35;padding-top:3px}
-.tm small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
-.body{border-left:2px solid var(--line);padding:0 0 18px 18px;position:relative;min-width:0}
-li.main .body::before{content:"";position:absolute;left:-6px;top:7px;width:10px;height:10px;border-radius:50%;
-  background:var(--accent);box-shadow:0 0 0 3px var(--bg)}
-.tx{white-space:pre-wrap;overflow-wrap:anywhere}
-li.sub .body{padding-bottom:8px;margin-top:-10px;font-size:14.5px;color:var(--muted)}
-li.star .tx{display:inline-block;background:var(--gold-soft);color:var(--gold-ink);border-radius:10px;padding:6px 12px;font-size:14.5px}
-li.star .body,li.box .body{padding-top:2px}
-li.box .tx{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
-li.box .bt{font-weight:700;margin-bottom:4px;color:var(--accent)}
-.hl{color:var(--accent);font-weight:600}
-li.sub .hl{font-weight:600}
+.wrap{max-width:760px;margin:0 auto;padding:22px 16px calc(56px + env(safe-area-inset-bottom,0px))}
+.sec-h{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:28px;font-weight:900}
+.ico{width:48px;height:48px;border:3px solid var(--ink);border-radius:50%;background:var(--blue);box-shadow:2px 3px 0 var(--ink);display:grid;place-items:center;font-size:22px}
 
-.sec{margin-top:26px}
-.sec h3{margin:0 0 8px;font-size:16px}
-.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
-.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+/* date stepper */
+.stepper{position:relative;display:flex;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
+.stepper::-webkit-scrollbar{display:none}
+.step{position:relative;flex:none;width:64px;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;padding:0}
+.step:not(:first-child)::before{content:"";position:absolute;top:11.5px;right:50%;width:100%;height:3px;background:var(--ink)}
+.step i{position:relative;z-index:1;width:26px;height:26px;border:3px solid var(--ink);border-radius:50%;background:var(--paper);display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:900}
+.step.on i{background:var(--blue);width:30px;height:30px;margin:-2px 0}
+.step b{font-size:17px;font-weight:900;padding:1px 9px;border-radius:999px;line-height:1.35}
+.step.on b{background:var(--blue)}
+.step span{font-size:13px;color:var(--muted);font-weight:700;margin-top:-4px}
+.step.add i{background:var(--yellow)}
+
+/* day hero */
+.hero{position:relative;margin-top:26px;border:3px solid var(--ink);border-radius:28px;padding:20px 18px 16px;box-shadow:5px 6px 0 var(--ink);display:flex;gap:14px;align-items:flex-start}
+.hero::before{content:"";position:absolute;top:-15px;left:50%;width:120px;height:28px;transform:translateX(-50%) rotate(-2deg);
+  background:repeating-linear-gradient(135deg,rgba(31,51,80,.2) 0 8px,rgba(255,255,255,.45) 8px 16px);border:1px solid rgba(31,51,80,.15)}
+.c-blue{background:var(--blue)}.c-green{background:var(--green)}.c-yellow{background:var(--yellow)}
+.c-pink{background:var(--pink)}.c-lilac{background:var(--lilac)}.c-orange{background:var(--orange)}
+.hicon{flex:none;width:68px;height:68px;border:3px solid var(--ink);border-radius:20px;background:var(--yellow);box-shadow:3px 4px 0 var(--ink);display:grid;place-items:center;font-size:34px}
+.hmain{min-width:0}
+.hmain small{display:block;font-weight:800;color:#47608a;font-size:15px}
+.hmain h2{margin:2px 0 8px;font-size:22px;line-height:1.3;font-weight:900;overflow-wrap:anywhere}
+.hlodge{display:flex;gap:6px;font-size:14.5px;font-weight:700}
+.hlodge>div{min-width:0;overflow-wrap:anywhere}
+.hlodge .sm{font-size:13px;font-weight:600;color:#47608a;white-space:pre-wrap}
+
+.search{display:flex;align-items:center;gap:10px;margin:24px 0 22px;border:3px solid var(--ink);border-radius:22px;background:var(--paper);padding:10px 16px}
+.search input{flex:1;min-width:0;border:0;background:none;outline:none;font-weight:700;font-size:16px;padding:2px 0;border-radius:0}
+.search em{font-style:normal;color:var(--muted);font-weight:800;font-size:14px;white-space:nowrap}
+
+/* timeline */
+.tl{display:flex;flex-direction:column}
+.trow{display:grid;grid-template-columns:56px 24px minmax(0,1fr);column-gap:10px;padding-bottom:18px}
+.trow:last-child{padding-bottom:0}
+.tcol{text-align:right;font-weight:900;font-size:15px;line-height:1.2;padding-top:17px}
+.tcol small{display:block;font-size:12.5px;color:var(--muted);font-weight:700;margin-top:3px}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:50%;top:0;bottom:-18px;border-left:3px dotted var(--ink);transform:translateX(-50%)}
+.trow:first-child .rail::before{top:28px}
+.trow:last-child .rail::before{display:none}
+.rail i{position:absolute;left:0;top:16px;width:24px;height:24px;border:3px solid var(--ink);border-radius:50%;z-index:1}
+.d-blue{background:var(--blue)}.d-green{background:var(--green)}.d-yellow{background:var(--yellow)}
+.d-pink{background:var(--pink)}.d-lilac{background:var(--lilac)}.d-orange{background:var(--orange)}
+.tcard{position:relative;background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 16px;box-shadow:4px 5px 0 var(--ink);overflow-wrap:anywhere}
+.tcard.has-pin{padding-right:64px}
+.tcard h3{margin:0;font-size:19px;line-height:1.5;font-weight:900;display:inline;background:linear-gradient(transparent 62%,rgba(189,220,247,.95) 62%)}
+.tcard .body{margin-top:6px;font-size:15.5px;white-space:pre-wrap}
+.tcard h3+.body{margin-top:8px}
+.tcard.gold{background:var(--yellow)}
+.tcard.box{background:#fff1f1;border-style:dashed}
+.pin{position:absolute;top:12px;right:12px;width:40px;height:40px;border:3px solid var(--ink);border-radius:14px;background:var(--blue);display:grid;place-items:center;font-size:18px;box-shadow:0 3px 0 var(--ink)}
+.pin:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.subs{margin-top:10px;border-top:2px dashed #b8c4d6;padding-top:8px;font-size:14.5px;color:#43577a;font-weight:600}
+.subs div{white-space:pre-wrap;padding-left:1em;text-indent:-1em;overflow-wrap:anywhere}
+.cc{padding-top:6px;min-width:0}
+.chip{display:inline-flex;gap:6px;align-items:center;background:var(--lilac);border:3px solid var(--ink);border-radius:999px;padding:4px 14px;font-weight:900;font-size:14.5px;box-shadow:0 3px 0 var(--ink)}
+.ctext{margin-top:10px;font-size:15px;font-weight:700;color:#3a4f73;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.blk{margin-top:28px}
+.blk h3{font-size:18px;font-weight:900;margin:0 0 10px}
+.note{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:12px 16px;box-shadow:4px 4px 0 var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600}
+.scroll{overflow-x:auto;border:3px solid var(--ink);border-radius:18px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
 table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
-th,td{border-bottom:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
-th{background:var(--accent-soft);color:var(--accent);font-weight:700;white-space:nowrap}
+th,td{border-bottom:2px solid #d5deea;padding:9px 11px;text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere}
+th{background:var(--blue);font-weight:900;white-space:nowrap}
 tr:last-child td{border-bottom:0}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:32px}
+.pn a,.pn span{display:block;text-align:center;border:3px solid var(--ink);border-radius:18px;padding:10px;font-weight:900;background:var(--paper);box-shadow:0 4px 0 var(--ink)}
+.pn span{opacity:.35;box-shadow:none}
+.pn a:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 
-.daynav{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--bg);border-top:1px solid var(--line);
-  padding:8px 16px calc(8px + env(safe-area-inset-bottom,0px))}
-.daynav-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
-.daynav a,.daynav span.dis{display:block;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);
-  font-size:14px;text-align:center;white-space:nowrap}
-.daynav span.dis{opacity:.35}
-.daynav .mid{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding:9px 16px}
+/* stay tab */
+.stay{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px 16px;box-shadow:4px 5px 0 var(--ink);margin-bottom:20px}
+.stay header{display:flex;align-items:center;gap:10px;font-weight:900;margin-bottom:6px;cursor:pointer}
+.stay .pill{flex:none;background:var(--blue);border:2px solid var(--ink);border-radius:999px;padding:0 10px;font-size:13.5px}
+.stay dt{font-weight:900;margin-top:8px}
+.stay dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600;font-size:15px}
+.stay .none{color:var(--muted);font-weight:600;font-size:14px}
 
 /* editing */
-input,textarea,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+input,textarea,select{width:100%;background:#fff;border:3px solid var(--ink);border-radius:14px;padding:8px 11px;font-weight:600}
 textarea{resize:vertical;line-height:1.55;overflow:hidden}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:0}
-.fld{display:block;margin:0 0 10px}
-.fld>span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:3px}
-.ed-it{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px}
+input:focus,textarea:focus,select:focus{outline:3px solid var(--blue);outline-offset:1px}
+.fld{display:block;margin:0 0 12px}
+.fld>span{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:4px}
+.infocard{background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:14px 16px 4px;box-shadow:4px 5px 0 var(--ink);margin:10px 0 20px}
+.ed-it{list-style:none;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:10px;margin:0 0 12px;box-shadow:3px 4px 0 var(--ink)}
 .ed-row{display:flex;gap:6px;margin-bottom:6px;align-items:center}
 .ed-row select{width:auto;flex:none}
 .ed-row .tin{flex:1;min-width:0}
 .mv{display:flex;gap:4px;flex:none}
-.mv button,.mini{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 9px;cursor:pointer;font-size:13px}
-.addrow{display:flex;gap:8px;margin:12px 0;align-items:center}
+.mv button,.mini{border:2px solid var(--ink);background:#fff;border-radius:10px;padding:3px 9px;font-weight:800;font-size:13px}
+.mv button:disabled{opacity:.3}
+.addrow{display:flex;gap:8px;margin:14px 0;align-items:center}
 .addrow select{width:auto}
 .tbl-ed{margin-top:18px}
 .tbl-ed td,.tbl-ed th{padding:4px;min-width:120px}
-.tbl-ed textarea,.tbl-ed input{font-size:13.5px;padding:5px 7px}
+.tbl-ed textarea,.tbl-ed input{font-size:13.5px;padding:5px 7px;border-width:2px}
 .row-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 
-#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);
-  background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;
-  transition:.25s;z-index:50;max-width:90vw}
+/* login & misc */
+.login{width:calc(100% - 32px);max-width:380px;margin:12vh auto 0;padding:26px 24px 20px;background:var(--paper);border:3px solid var(--ink);border-radius:28px;box-shadow:5px 6px 0 var(--ink);text-align:center}
+.login .logo{margin:0 auto 10px}
+.login h1{margin:0;font-size:26px;font-weight:900}
+.login p{color:var(--muted);margin:4px 0 0;font-weight:700}
+.login input{margin:18px 0 12px;text-align:center;font-size:18px;padding:12px}
+.login .pbtn{width:100%;font-size:16px;padding:11px}
+.err{color:#c0392b;min-height:1.6em;font-size:14px;margin-top:10px;font-weight:700}
+.center{text-align:center;padding:30vh 24px 0;color:var(--muted);font-weight:700}
+.empty{background:var(--paper);border:3px dashed var(--ink);border-radius:20px;padding:18px;color:var(--muted);margin-top:22px;font-weight:700}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);
+  padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:90vw}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media(max-width:480px){
-  li.it{grid-template-columns:66px 1fr}
-  .tm{padding-right:10px;font-size:13px}
-  .body{padding-left:14px}
+  .trow{grid-template-columns:50px 24px minmax(0,1fr);column-gap:8px}
+  .tcol{font-size:14px}
+  .hero{padding:20px 14px 14px;gap:12px}
+  .hicon{width:58px;height:58px;font-size:29px}
+  .hmain h2{font-size:20px}
+  .sec-h{font-size:25px}
 }
-@media print{.topbar,.daynav,.editbar,#toast{display:none!important}body{background:#fff;color:#000}}
-
-.login{max-width:380px;margin:16vh auto 0;padding:0 24px;text-align:center}
-.login h1{margin:6px 0 4px;font:700 32px/1.2 "Noto Serif TC","Songti TC","PMingLiU",serif}
-.login p{color:var(--muted);margin:4px 0 0}
-.login input{margin:18px 0 10px;text-align:center;font-size:18px;padding:12px}
-.login .btn{width:100%;padding:11px;font-size:16px}
-.err{color:var(--accent);min-height:1.6em;font-size:14px;margin-top:10px}
-.center{text-align:center;padding:30vh 24px 0;color:var(--muted)}
-.off{font-size:12px;color:var(--muted);margin-left:6px;font-weight:400}
-.empty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:20px;color:var(--muted);margin-top:22px}
+@media print{.top,.tabsbar,.editbar,#toast,.pn,.search{display:none!important}body{background:#fff}}
 </style>
 </head>
 <body>
@@ -304,7 +332,7 @@ function startSync() {
 }
 function afterDataChange() {
   state = 'app';
-  cur = readHash(); if (cur && !curDay()) cur = '';
+  cur = readHash(); if (!cur || !curDay()) cur = defaultDay();
   render(true);
 }
 async function commit(before, after) {
@@ -323,81 +351,139 @@ async function commit(before, after) {
 }
 
 /* ---------- views ---------- */
-function topbar() {
-  const tools = edit
-    ? '<button class="btn on" data-act="done">完成編輯</button><button class="btn" data-act="discard">放棄編輯</button>'
-    : (role === 'edit' ? '<button class="btn" data-act="edit">✏️ 編輯</button>' : '<button class="btn" data-act="unlock">🔒 編輯</button>');
-  return '<div class="topbar"><div class="topbar-in">' +
-    '<a class="brand" href="#">🏮 ' + esc(data.title || '旅行行程') + (navigator.onLine ? '' : '<span class="off">📴 離線</span>') + '</a>' +
-    '<div class="tools">' + tools +
-      '<details class="menu"><summary class="btn" aria-label="更多選項">⋯</summary><div class="pop">' +
-        '<button data-act="exportjson">⬇️ 匯出備份（JSON）</button>' +
-        (role === 'edit' ? '<button data-act="importjson">⬆️ 匯入備份（JSON）</button>' : '') +
-        '<button data-act="logout">🚪 登出</button>' +
-        '<p>行程資料存放在雲端，編輯後所有人看到的內容會即時同步。登出後需要重新輸入密碼。</p>' +
-      '</div></details>' +
-    '</div></div></div>' +
-    (edit ? '<div class="editbar">✏️ 編輯模式：按「完成編輯」才會儲存並同步給所有人，「放棄編輯」則不儲存這次的變更</div>' : '');
+const COLORS = ['blue', 'green', 'yellow', 'pink', 'lilac', 'orange'];
+const DOTS = ['blue', 'green', 'pink', 'orange', 'yellow'];
+const CLOCK = /^\d{1,2}:\d{2}/;
+const GENERIC = /(午餐|晚餐|下午茶|用餐|散步|毛線店)/;
+const NOPIN = /(回飯店|交通|採買|卡位|退房)/;
+let tab = 'daily', query = '';
+
+function defaultDay() {
+  const t = todayId();
+  const hit = data.days.filter(d => d.date === t)[0];
+  return (hit || data.days[0] || {}).date || '';
 }
-function loginView() {
-  return '<div class="login"><div class="kicker">TRIP ITINERARY</div><h1>🏮 旅行行程</h1><p>請輸入密碼</p>' +
-    '<input type="password" id="pw" autocomplete="off" enterkeyhint="go" placeholder="密碼"' + (busy ? ' disabled' : '') + '>' +
-    '<button class="btn on" data-act="login"' + (busy ? ' disabled' : '') + '>' + (busy ? '驗證中…' : '進入') + '</button>' +
-    '<div class="err">' + esc(loginErr) + '</div></div>';
+function dayIcon(d) {
+  if (d.icon) return d.icon;
+  const s = (d.title || '') + ' ' + (d.tag || '');
+  if (/✈|機場|出發日|返台/.test(s)) return '✈️';
+  if (/神社|神宮|大社|寺/.test(s)) return '⛩️';
+  if (/溫泉/.test(s)) return '♨️';
+  if (/峠|古道|健行/.test(s)) return '🥾';
+  return '🏮';
 }
-function landing() {
-  const days = data.days; let h = '';
-  const first = days.length ? days[0].date : '', last = days.length ? days[days.length - 1].date : '';
-  h += '<div class="wrap"><header class="hero"><div class="kicker">TRIP ITINERARY</div>';
-  if (edit) {
-    h += '<label class="fld"><span>標題</span><input data-f="root:title" value="' + esc(data.title) + '"></label>' +
-         '<label class="fld"><span>副標</span><input data-f="root:subtitle" value="' + esc(data.subtitle) + '"></label>';
-  } else {
-    h += '<h1>' + esc(data.title || '旅行行程') + '</h1>';
-  }
-  if (days.length) h += '<p class="range">' + ymd(first) + ' – ' + ymd(last) + '　·　共 ' + days.length + ' 天</p>';
-  if (!edit && data.subtitle) h += '<p class="range">' + esc(data.subtitle) + '</p>';
-  h += '</header>';
-  if (!days.length) {
-    h += '<div class="empty">' + (role === 'edit'
-      ? '目前還沒有行程。請按右上角「⋯」→「匯入備份（JSON）」選擇 seed.json，或按「✏️ 編輯」→「＋ 新增一天」。'
-      : '目前還沒有行程資料，請聯絡編輯者。') + '</div>';
-  }
-  const groups = [], map = {};
-  days.forEach(d => {
-    const p = parseId(d.date), k = p.y + '-' + p.m;
-    if (!map[k]) { map[k] = { y: p.y, m: p.m, days: [] }; groups.push(map[k]); }
-    map[k].days.push(d);
+function modeIcon(s) {
+  const modes = [['🚕', /計程車/], ['🚌', /巴士|BUS|Bus/], ['🚃', /JR|電車|地鐵|阪急|叡山|京阪|南海|線/], ['🚶', /步行|散步/], ['✈️', /航班|起飛/]];
+  let best = '🚃', pos = 1e9;
+  modes.forEach(m => { const i = s.search(m[1]); if (i >= 0 && i < pos) { pos = i; best = m[0]; } });
+  return best;
+}
+function rangeText() {
+  if (!data.days.length) return '';
+  const a = ymd(data.days[0].date), b = ymd(data.days[data.days.length - 1].date);
+  const A = a.replace(/\//g, '.'), B = b.replace(/\//g, '.');
+  return A + ' — ' + (a.slice(0, 4) === b.slice(0, 4) ? B.slice(5) : B);
+}
+
+/* 把原本的資料轉成「時間軸卡片」，資料格式本身不變 */
+function buildRows(d) {
+  const rows = [];
+  d.items.forEach(it => {
+    const k = it.kind, text = String(it.text || '').trim(), time = String(it.time || '').trim();
+    if (k === 's') {
+      if (!text) return;
+      const p = rows[rows.length - 1];
+      if (p) p.subs.push(text); else rows.push({ type: 'card', time: '', title: '', body: '', subs: [text], pin: '' });
+      return;
+    }
+    if (k === 'g' || k === 'b') {
+      if (!text && !time) return;
+      const clock = CLOCK.test(time);
+      rows.push({ type: k === 'g' ? 'gold' : 'box', time: clock ? time : '', title: clock ? '' : time, body: text, subs: [], pin: '' });
+      return;
+    }
+    if (!text) return;
+    let title = '', body = '', type = 'card', pin = '';
+    const m = text.match(/^【([^】]+)】\s*([\s\S]*)$/);
+    if (m) {
+      if (/^交通/.test(m[1])) { type = 'chip'; body = m[2] || m[1]; }
+      else { title = m[1]; body = m[2].replace(/^[：:，,]\s*/, ''); }
+    } else if (/^搭/.test(text) && text.indexOf('【') < 0) {
+      type = 'chip'; body = text;
+    } else {
+      const s = text.split(/[。\n]/)[0];
+      if (s.length <= 30) { title = s; body = text.slice(s.length).replace(/^[。\s]+/, ''); }
+      else body = text;
+    }
+    if (type === 'card') {
+      let name = '';
+      if (m) name = m[1];
+      else { const b = text.match(/【([^】]+)】/); if (b && !/^交通/.test(b[1])) name = b[1]; }
+      if (NOPIN.test(name)) name = '';
+      else if (GENERIC.test(name)) {
+        name = (body.split(/[（(　。,，\n]/)[0] || '').trim();
+        if (/[【】「」]/.test(name)) name = '';
+      } else name = name.replace(/[（(].*$/, '').trim();
+      if (name && name.length <= 40 && !/[，。]/.test(name)) pin = name;
+    }
+    rows.push({ type, time, title, body, subs: [], pin });
   });
-  const td = todayId();
-  groups.forEach(g => {
-    h += '<div class="month">' + g.y + ' 年 ' + g.m + ' 月</div><div class="grid">';
-    g.days.forEach(d => {
-      h += '<a class="card' + (d.date === td ? ' today' : '') + '" href="#' + d.date + '">' +
-        (d.date === td ? '<span class="badge">今天</span>' : '') +
-        '<div class="cd"><span class="num">' + parseId(d.date).d + '</span><span class="wk">' + wd(d.date) + '</span></div>' +
-        '<div class="ct">' + esc(d.tag) + '</div><div class="cti">' + esc(d.title) + '</div></a>';
-    });
-    h += '</div>';
-  });
-  if (edit) h += '<div class="addrow" style="margin-top:22px"><button class="btn" data-act="dayadd">＋ 新增一天</button></div>';
-  return h + '</div>';
+  return rows;
 }
-function timeHtml(t) {
+function timeCol(t) {
   if (!t) return '';
   const p = t.split(/\s*[-–~]\s*/);
-  if (p.length > 1 && /\d/.test(p[0])) return '<div class="tm">' + esc(p[0]) + '<small>– ' + esc(p[1]) + '</small></div>';
-  return '<div class="tm">' + esc(t) + '</div>';
+  if (p.length > 1 && /\d/.test(p[0])) return '<b>' + esc(p[0]) + '</b><small>' + esc(p[1]) + '</small>';
+  return '<b>' + esc(t) + '</b>';
 }
-function itemHtml(it) {
-  const k = it.kind;
-  if (k === 's') return '<li class="it sub"><div></div><div class="body"><div class="tx">' + fmt(it.text) + '</div></div></li>';
-  if (k === 'g') return '<li class="it star"><div></div><div class="body"><div class="tx">' + fmt(it.text) + '</div></div></li>';
-  if (k === 'b') return '<li class="it box"><div></div><div class="body"><div class="tx">' + (it.time ? '<div class="bt">' + esc(it.time) + '</div>' : '') + fmt(it.text) + '</div></div></li>';
-  return '<li class="it main"><div>' + timeHtml(it.time) + '</div><div class="body"><div class="tx">' + fmt(it.text) + '</div></div></li>';
+function rowHtml(r, i) {
+  const dot = r.type === 'chip' ? 'lilac' : r.type === 'gold' ? 'yellow' : r.type === 'box' ? 'pink' : DOTS[i % DOTS.length];
+  const subs = r.subs.length ? '<div class="subs">' + r.subs.map(s => '<div>・' + fmt(s) + '</div>').join('') + '</div>' : '';
+  let inner;
+  if (r.type === 'chip') {
+    inner = '<div class="cc"><span class="chip">' + modeIcon(r.body) + ' 交通</span><div class="ctext">' + fmt(r.body) + '</div>' + subs + '</div>';
+  } else {
+    const pin = r.pin ? '<a class="pin" target="_blank" rel="noopener" aria-label="在 Google 地圖開啟" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(r.pin) + '">📍</a>' : '';
+    inner = '<div class="tcard ' + r.type + (r.pin ? ' has-pin' : '') + '">' + pin +
+      (r.title ? '<h3>' + fmt(r.title) + '</h3>' : '') +
+      (r.body ? '<div class="body">' + fmt(r.body) + '</div>' : '') + subs + '</div>';
+  }
+  const s = (r.time + ' ' + r.title + ' ' + r.body + ' ' + r.subs.join(' ')).toLowerCase();
+  return '<div class="trow" data-s="' + esc(s) + '"><div class="tcol">' + timeCol(r.time) + '</div><div class="rail"><i class="d-' + dot + '"></i></div>' + inner + '</div>';
+}
+function stepperHtml() {
+  return '<div class="stepper" id="stepper">' + data.days.map(d =>
+    '<a class="step' + (d.date === cur ? ' on' : '') + '" href="#' + d.date + '"><i></i><b>' + md(d.date) + '</b><span>' + wd(d.date) + '</span></a>').join('') +
+    (edit ? '<button class="step add" data-act="dayadd"><i>＋</i><b>新增</b><span>一天</span></button>' : '') + '</div>';
+}
+function headerHtml() {
+  const quick = edit ? '' : (role === 'edit'
+    ? '<button class="pbtn yellow" data-act="edit">✏️ 編輯</button>'
+    : '<button class="pbtn yellow" data-act="unlock">🔒</button>');
+  const menu = '<details class="menu"><summary class="pbtn">☰ 選單</summary><div class="pop">' +
+    (edit ? '' : (role === 'edit' ? '<button data-act="edit">✏️ 編輯行程</button>' : '<button data-act="unlock">🔒 輸入編輯密碼</button>')) +
+    '<button data-act="exportjson">⬇️ 匯出備份（JSON）</button>' +
+    (role === 'edit' ? '<button data-act="importjson">⬆️ 匯入備份（JSON）</button>' : '') +
+    '<button data-act="logout">🚪 登出</button>' +
+    '<p>行程資料存放在雲端，編輯後所有人看到的內容會即時同步。登出後需要重新輸入密碼。</p></div></details>';
+  return '<header class="top"><div class="top-in"><div class="brand"><div class="logo">🏮</div><div class="ttlbox"><h1>' + esc(data.title || '旅行行程') + '</h1><p>' +
+    esc(rangeText()) + (navigator.onLine ? '' : '<span class="off">📴 離線</span>') + '</p></div></div><div class="acts">' + quick + menu + '</div></div></header>' +
+    (edit ? '<div class="editbar"><div class="editbar-in"><span>✏️ 編輯模式：按「完成編輯」才會儲存並同步</span><div>' +
+      '<button class="pbtn on" data-act="done">完成編輯</button><button class="pbtn" data-act="discard">放棄編輯</button></div></div></div>' : '');
+}
+function tabsHtml() {
+  return '<div class="tabsbar"><nav class="tabs">' +
+    '<button class="tab' + (tab === 'daily' ? ' on' : '') + '" data-act="tab" data-tab="daily">📅 每日行程</button>' +
+    '<button class="tab' + (tab === 'stay' ? ' on' : '') + '" data-act="tab" data-tab="stay">🏨 住宿交通</button></nav></div>';
+}
+function loginView() {
+  return '<div class="login"><div class="logo">🏮</div><h1>旅行行程</h1><p>請輸入密碼</p>' +
+    '<input type="password" id="pw" autocomplete="off" enterkeyhint="go" placeholder="密碼"' + (busy ? ' disabled' : '') + '>' +
+    '<button class="pbtn on" data-act="login"' + (busy ? ' disabled' : '') + '>' + (busy ? '驗證中…' : '進入') + '</button>' +
+    '<div class="err">' + esc(loginErr) + '</div></div>';
 }
 function tableHtml(t) {
-  let h = '<section class="sec"><h3>' + esc(t.title) + '</h3><div class="scroll"><table><thead><tr>';
+  let h = '<section class="blk"><h3>' + esc(t.title) + '</h3><div class="scroll"><table><thead><tr>';
   t.headers.forEach(x => { h += '<th>' + esc(x) + '</th>'; });
   h += '</tr></thead><tbody>';
   t.rows.forEach(r => { h += '<tr>' + r.map(c => '<td>' + fmt(c) + '</td>').join('') + '</tr>'; });
@@ -427,52 +513,88 @@ function tableEdit(t, ti) {
     '<button class="mini" data-act="tcol" data-t="' + ti + '">＋ 欄</button>' +
     '<button class="mini" data-act="tcoldel" data-t="' + ti + '">－ 欄</button></div></section>';
 }
-function dayView() {
-  const d = curDay(), idx = data.days.indexOf(d); let h = '<div class="wrap">';
+function dailyView() {
+  let h = '<main class="wrap"><h2 class="sec-h"><span class="ico">📅</span>每日行程</h2>';
+  if (!data.days.length) {
+    h += (edit ? stepperHtml() : '') + '<div class="empty">' + (role === 'edit'
+      ? '目前還沒有行程。請按右上角「☰ 選單」→「匯入備份（JSON）」選擇備份檔，或按「✏️ 編輯」→「＋ 新增一天」。'
+      : '目前還沒有行程資料，請聯絡編輯者。') + '</div></main>';
+    return h;
+  }
+  const d = curDay(), idx = data.days.indexOf(d), col = COLORS[idx % COLORS.length];
+  h += stepperHtml();
   if (edit) {
-    h += '<div class="dayhead"><label class="fld"><span>日期</span><input type="date" data-act="setdate" value="' + d.date + '"></label>' +
+    h += '<div class="infocard"><label class="fld"><span>旅程標題</span><input data-f="root:title" value="' + esc(data.title) + '"></label>' +
+      '<label class="fld"><span>副標</span><input data-f="root:subtitle" value="' + esc(data.subtitle) + '"></label></div>';
+    h += '<div class="infocard"><label class="fld"><span>日期</span><input type="date" data-act="setdate" value="' + d.date + '"></label>' +
       '<label class="fld"><span>標籤（如 京都 Day 1）</span><input data-f="tag" value="' + esc(d.tag) + '"></label>' +
       '<label class="fld"><span>當天標題</span><input data-f="title" value="' + esc(d.title) + '"></label>' +
-      '<label class="fld"><span>住宿（可換行填地址、電話）</span><textarea rows="2" data-f="lodging">' + esc(d.lodging) + '</textarea></label></div>';
-    h += '<ol class="tl" style="margin:0;padding:0">' + d.items.map((it, i) => itemEdit(it, i, d.items.length)).join('') + '</ol>';
-    h += '<div class="addrow">' + kindSel('id="addkind"', 'i') + '<button class="btn" data-act="add">＋ 新增項目</button></div>';
+      '<label class="fld"><span>圖示 emoji（留空會自動挑選）</span><input data-f="icon" value="' + esc(d.icon || '') + '" placeholder="' + esc(dayIcon(Object.assign({}, d, { icon: '' }))) + '"></label>' +
+      '<label class="fld"><span>住宿（第一行是名稱，之後可填地址、電話）</span><textarea rows="2" data-f="lodging">' + esc(d.lodging) + '</textarea></label></div>';
+    h += '<ol class="tl" style="margin:0;padding:0;list-style:none">' + d.items.map((it, i) => itemEdit(it, i, d.items.length)).join('') + '</ol>';
+    h += '<div class="addrow">' + kindSel('id="addkind"', 'i') + '<button class="pbtn" data-act="add">＋ 新增項目</button></div>';
     d.tables.forEach((t, ti) => { h += tableEdit(t, ti); });
-    h += '<div class="addrow"><button class="btn" data-act="tnew">＋ 新增表格</button></div>';
-    h += '<label class="fld sec"><span>🎫 交通及票券</span><textarea rows="3" data-f="transport">' + esc(d.transport) + '</textarea></label>' +
-         '<label class="fld"><span>🍽️ 餐食</span><textarea rows="3" data-f="meals">' + esc(d.meals) + '</textarea></label>';
-    h += '<div class="addrow" style="margin-top:28px"><button class="btn danger" data-act="daydel">🗑 刪除這一天</button></div>';
-  } else {
-    h += '<div class="dayhead"><div class="bigdate"><span class="n">' + md(d.date) + '</span><span class="chip">' + wd(d.date) + '</span>' +
-      (d.tag ? '<span class="chip tag">' + esc(d.tag) + '</span>' : '') + '</div><h2>' + esc(d.title) + '</h2>' +
-      (d.lodging ? '<p class="lodging">🏨 ' + esc(d.lodging) + '</p>' : '') + '</div>';
-    h += '<ol class="tl">' + d.items.map(itemHtml).join('') + '</ol>';
-    d.tables.forEach(t => { h += tableHtml(t); });
-    if (d.transport) h += '<section class="sec"><h3>🎫 交通及票券</h3><div class="note">' + fmt(d.transport) + '</div></section>';
-    if (d.meals) h += '<section class="sec"><h3>🍽️ 餐食</h3><div class="note">' + fmt(d.meals) + '</div></section>';
+    h += '<div class="addrow"><button class="pbtn" data-act="tnew">＋ 新增表格</button></div>';
+    h += '<label class="fld blk"><span>🎫 交通及票券</span><textarea rows="3" data-f="transport">' + esc(d.transport) + '</textarea></label>' +
+      '<label class="fld"><span>🍽️ 餐食</span><textarea rows="3" data-f="meals">' + esc(d.meals) + '</textarea></label>';
+    h += '<div class="addrow" style="margin-top:28px"><button class="pbtn danger" data-act="daydel">🗑 刪除這一天</button></div></main>';
+    return h;
   }
-  h += '</div>';
+  const L = (d.lodging || '').split('\n').filter(x => x.trim());
+  h += '<section class="hero c-' + col + '"><div class="hicon">' + esc(dayIcon(d)) + '</div><div class="hmain"><small>' +
+    md(d.date) + ' ' + wd(d.date) + (d.tag ? ' · ' + esc(d.tag) : '') + '</small><h2>' + esc(d.title) + '</h2>' +
+    (L.length ? '<div class="hlodge"><span>🏨</span><div><b>' + esc(L[0]) + '</b>' + (L.length > 1 ? '<div class="sm">' + esc(L.slice(1).join('\n')) + '</div>' : '') + '</div></div>' : '') +
+    '</div></section>';
+  const rows = buildRows(d), n = rows.filter(r => r.type === 'card').length;
+  h += '<div class="search"><span>🔍</span><input id="q" type="search" placeholder="搜尋今日景點、交通…" autocomplete="off" value="' + esc(query) + '"><em>' + n + ' 站</em></div>';
+  h += rows.length ? '<div class="tl">' + rows.map(rowHtml).join('') + '</div>' : '<div class="empty">這一天還沒有行程內容。</div>';
+  d.tables.forEach(t => { h += tableHtml(t); });
+  if (d.transport) h += '<section class="blk"><h3>🎫 交通及票券</h3><div class="note">' + fmt(d.transport) + '</div></section>';
+  if (d.meals) h += '<section class="blk"><h3>🍽️ 餐食</h3><div class="note">' + fmt(d.meals) + '</div></section>';
   const pv = data.days[idx - 1], nx = data.days[idx + 1];
-  h += '<nav class="daynav"><div class="daynav-in">' +
-    (pv ? '<a href="#' + pv.date + '">← ' + md(pv.date) + '</a>' : '<span class="dis">←</span>') +
-    '<a class="mid" href="#">首頁</a>' +
-    (nx ? '<a href="#' + nx.date + '">' + md(nx.date) + ' →</a>' : '<span class="dis">→</span>') + '</div></nav>';
+  h += '<nav class="pn">' + (pv ? '<a href="#' + pv.date + '">← ' + md(pv.date) + '</a>' : '<span>←</span>') +
+    (nx ? '<a href="#' + nx.date + '">' + md(nx.date) + ' →</a>' : '<span>→</span>') + '</nav></main>';
   return h;
+}
+function stayView() {
+  let h = '<main class="wrap"><h2 class="sec-h"><span class="ico">🏨</span>住宿交通</h2>';
+  data.days.forEach(d => {
+    const parts = (d.lodging ? '<dt>🏨 住宿</dt><dd>' + esc(d.lodging) + '</dd>' : '') +
+      (d.transport ? '<dt>🎫 交通及票券</dt><dd>' + fmt(d.transport) + '</dd>' : '') +
+      (d.meals ? '<dt>🍽️ 餐食</dt><dd>' + fmt(d.meals) + '</dd>' : '');
+    h += '<section class="stay"><header data-act="gotoday" data-date="' + d.date + '"><span class="pill">' + md(d.date) + ' ' + wd(d.date) + '</span><span>' + esc(d.title) + '</span></header>' +
+      '<dl>' + (parts || '<dd class="none">（沒有資料）</dd>') + '</dl></section>';
+  });
+  return h + '</main>';
+}
+function applyFilter() {
+  const q = query.trim().toLowerCase();
+  document.querySelectorAll('.trow').forEach(r => { r.style.display = (!q || (r.dataset.s || '').indexOf(q) >= 0) ? '' : 'none'; });
 }
 function render(keep) {
   const y = window.scrollY;
   if (state === 'login') app.innerHTML = loginView();
   else if (state === 'fatal') app.innerHTML = '<div class="center">' + esc(fatalMsg) + '</div>';
   else if (state === 'boot') app.innerHTML = '<div class="center">載入中…</div>';
-  else app.innerHTML = topbar() + (cur && curDay() ? dayView() : landing());
+  else {
+    if (!cur || !curDay()) cur = defaultDay();
+    app.innerHTML = headerHtml() + (edit ? '' : tabsHtml()) + (tab === 'stay' && !edit ? stayView() : dailyView());
+  }
   app.querySelectorAll('textarea').forEach(autosize);
   const d = state === 'app' && cur && curDay();
-  document.title = d ? (md(d.date) + ' ' + d.title) : '旅行行程';
+  document.title = d ? (md(d.date) + ' ' + d.title) : (data.title || '旅行行程');
   window.scrollTo(0, keep ? y : 0);
   if (state === 'login' && !busy) { const p = $('#pw'); if (p) p.focus(); }
+  if (state === 'app') {
+    applyFilter();
+    const st = $('#stepper'), on = $('.step.on');
+    if (st && on) st.scrollLeft = on.offsetLeft - (st.clientWidth - on.offsetWidth) / 2;
+  }
 }
 function route() {
   if (state !== 'app') return;
-  cur = readHash(); if (cur && !curDay()) cur = '';
+  cur = readHash(); if (!cur || !curDay()) cur = defaultDay();
+  query = '';
   render(false);
 }
 
@@ -509,7 +631,9 @@ function importJson() {
 
 /* ---------- events ---------- */
 app.addEventListener('input', e => {
-  const el = e.target, f = el.dataset && el.dataset.f; if (!f) return;
+  const el = e.target;
+  if (el.id === 'q') { query = el.value; applyFilter(); return; }
+  const f = el.dataset && el.dataset.f; if (!f) return;
   const base = f.indexOf('root:') === 0 ? data : curDay(); if (!base) return;
   setPath(base, f.replace('root:', ''), el.value);
   if (el.tagName === 'TEXTAREA') autosize(el);
@@ -535,7 +659,9 @@ document.addEventListener('click', async e => {
     case 'login': login(($('#pw') || {}).value ? $('#pw').value.trim() : ''); return;
     case 'unlock': unlock(); return;
     case 'logout': logout(); return;
-    case 'edit': snap = JSON.stringify(data); snapCur = cur; pending = false; edit = true; render(true); return;
+    case 'tab': tab = b.dataset.tab; render(false); return;
+    case 'gotoday': { tab = 'daily'; query = ''; const h = '#' + b.dataset.date; if (location.hash === h) render(false); else location.hash = h; return; }
+    case 'edit': tab = 'daily'; snap = JSON.stringify(data); snapCur = cur; pending = false; edit = true; render(true); return;
     case 'done': {
       const before = JSON.parse(snap), after = data;
       edit = false; snap = null; render(true);
@@ -586,7 +712,7 @@ document.addEventListener('click', async e => {
     }
     case 'daydel':
       if (!confirm('確定刪除 ' + md(d.date) + ' 整天的行程？')) return;
-      data.days.splice(data.days.indexOf(d), 1); location.hash = ''; return;
+      data.days.splice(data.days.indexOf(d), 1); cur = ''; history.replaceState(null, '', location.pathname + location.search); route(); return;
     case 'exportjson': download('itinerary-backup.json', JSON.stringify(data, null, 1), 'application/json'); return;
     case 'importjson': importJson(); return;
     default: return;
